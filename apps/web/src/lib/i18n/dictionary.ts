@@ -80,7 +80,7 @@ const en = {
     cloudCover: "Cloud cover",
     sun: "Sun",
     tokens: (input: number, output: number) =>
-      `Tokens used: ${input} in / ${output} out (Claude Haiku 4.5).`,
+      `Tokens used: ${input} in / ${output} out (Claude Haiku 5.5).`,
     sendPush: "Send this forecast as a push",
     sendingPush: "Sending…",
   },
@@ -272,7 +272,7 @@ const sv: Dictionary = {
     cloudCover: "Molntäcke",
     sun: "Sol",
     tokens: (input: number, output: number) =>
-      `Tokens: ${input} in / ${output} ut (Claude Haiku 4.5).`,
+      `Tokens: ${input} in / ${output} ut (Claude Haiku 5.5).`,
     sendPush: "Skicka prognosen som notis",
     sendingPush: "Skickar…",
   },
