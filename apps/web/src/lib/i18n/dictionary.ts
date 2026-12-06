@@ -101,7 +101,7 @@ const en = {
   push: {
     checking: "Checking notification support…",
     iosHint:
-      "On iPhone, notifications need the installed app: open this site in Safari, use the ⋯ (More) menu → Share → Add to Home Screen, then enable notifications from that app.",
+      "On iPhone, notifications need the installed app: open this site in Safari, tap the ☰ icon at the left of the address bar → Share → Add to Home Screen, then enable notifications from that app.",
     unsupported: "Push notifications aren't supported in this browser.",
     workerFailed: "Could not set up the notification worker.",
     notConfigured: "Push is not configured on the server.",
@@ -157,7 +157,7 @@ const en = {
     iphone: "iPhone",
     android: "Android",
     iosStep1: "Open this page in Safari on the phone",
-    iosStep2: "Open the ⋯ (More) menu, then tap Share",
+    iosStep2: "Tap the ☰ icon at the left of the address bar, then Share",
     iosStep3: "Choose Add to Home Screen",
     installStepSignIn: "Open the app from the new icon and sign in",
     androidStep1: "Open this page in Chrome on the phone",
@@ -293,7 +293,7 @@ const sv: Dictionary = {
   push: {
     checking: "Kollar stöd för notiser…",
     iosHint:
-      "På iPhone krävs den installerade appen för notiser: öppna sidan i Safari, använd menyn ⋯ (Mer) → Dela → Lägg till på hemskärmen och slå sedan på notiser därifrån.",
+      "På iPhone krävs den installerade appen för notiser: öppna sidan i Safari, tryck på ☰-ikonen till vänster i adressfältet → Dela → Lägg till på hemskärmen och slå sedan på notiser därifrån.",
     unsupported: "Notiser stöds inte i den här webbläsaren.",
     workerFailed: "Kunde inte starta notistjänsten.",
     notConfigured: "Notiser är inte konfigurerade på servern.",
@@ -348,7 +348,7 @@ const sv: Dictionary = {
     iphone: "iPhone",
     android: "Android",
     iosStep1: "Öppna sidan i Safari på telefonen",
-    iosStep2: "Öppna menyn ⋯ (Mer), tryck sedan på Dela",
+    iosStep2: "Tryck på ☰-ikonen till vänster i adressfältet, sedan på Dela",
     iosStep3: "Välj Lägg till på hemskärmen",
     installStepSignIn: "Öppna appen från den nya ikonen och logga in",
     androidStep1: "Öppna sidan i Chrome på telefonen",
