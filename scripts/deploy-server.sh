@@ -2,8 +2,8 @@
 # Package server/ + scripts/provision.sh and deploy to the shared dev box via
 # S3 + SSM (no SSH). Requires the BikeMyDay stack and scripts/push-env.sh.
 #
-#   scripts/deploy-server.sh                    deploy; nightly run stays off
-#   scripts/deploy-server.sh --enable-forecast  also enable the 04:00 run (cutover)
+#   scripts/deploy-server.sh --enable-forecast  the normal deploy: the 04:00 run is on
+#   scripts/deploy-server.sh                    leaves the timer as it is (off on a new box)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

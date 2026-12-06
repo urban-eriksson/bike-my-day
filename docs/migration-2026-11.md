@@ -1,4 +1,7 @@
-# Plan: off Next.js, Vercel and Supabase
+# Migration: off Next.js, Vercel and Supabase (finished)
+
+Kept as a record. Cut over 2026-11-13, cleaned up 2026-12-06; the steps below are as they ran.
+For how the app works now, see the README and CLAUDE.md.
 
 Started 2026-11-11. Goal: run bike-my-day like isabelle: a Vite web app on S3 + CloudFront,
 a FastAPI + SQLite server on the korist dev box, with no free-tier services in the path.
@@ -103,14 +106,18 @@ Status as of 2026-11-12: steps 1–3 are built and tested locally on branch
       the old cron would have.
    5. On a real phone: the installed app opens without reinstalling, login by code, a test push
       arrives from the preview page.
-7. [ ] **Clean up after two quiet weeks.** Delete the Vercel and Supabase projects; remove the old
+7. [x] **Clean up after two quiet weeks.** Done 2026-12-06: korist-infra removed the old timer,
+   its script, `/etc/bike-my-day/settings` and SSM `/bike-my-day/CRON_SECRET`; this repo deleted
+   the trial database on the box and the Next.js app, and the `cutover` switch became a
+   permanent record (`cdk diff`: no change). Left to the operator: deleting the Vercel and
+   Supabase projects in their dashboards. As planned: Delete the Vercel and Supabase projects; remove the old
    timer's files on the box and `CRON_SECRET` from SSM; delete the Next.js app (root
    `package.json`, `src/`, `supabase/`, `tests/`, `next.config.ts`, …), `provision-app.sh`,
    `deploy.sh`, `provision-notify-timer.sh`; update README, CLAUDE.md, AGENTS.md and
    `../korist-infra/CLAUDE.md`. Box-side removals (old timer files, `CRON_SECRET`) go to korist-infra as
    an entry in `~/repos/INFRA-INBOX.md`; the cutover notice was posted there on 2026-11-14.
 
-Rollback until step 7: point DNS back at Vercel (`cutover` false + deploy, or the record by
+Rollback (no longer possible after step 7): point DNS back at Vercel (`cutover` false + deploy, or the record by
 hand), disable `bike-my-day-forecast.timer`, re-enable `bike-my-day-notify.timer`. Never run
 both timers at once; `provision.sh` refuses to enable the new one while the old one is on.
 

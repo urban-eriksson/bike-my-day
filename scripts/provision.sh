@@ -4,10 +4,7 @@
 # its own files: never other apps' units, and it only appends its own Caddy
 # site block.
 #
-# It also leaves the old Vercel-era trigger (bike-my-day-notify.timer,
-# /etc/bike-my-day/settings) alone: the new nightly run is a separate unit,
-# bike-my-day-forecast.timer, enabled only when asked. Both timers must never
-# run at once (double notifications).
+# The nightly run, bike-my-day-forecast.timer, is enabled only when asked.
 #
 # Arguments: API_DOMAIN WEB_DOMAIN BACKUP_BUCKET ENABLE_FORECAST(yes|no)
 set -euo pipefail
@@ -151,10 +148,6 @@ systemctl enable bike-my-day-api
 systemctl enable --now bike-my-day-backup.timer
 
 if [ "$ENABLE_FORECAST" = yes ]; then
-  if systemctl is-enabled --quiet bike-my-day-notify.timer 2>/dev/null; then
-    echo "the old bike-my-day-notify.timer is still enabled; disable it first (double notifications)" >&2
-    exit 1
-  fi
   # Persistent=true fires at once on first enable to "catch up" a window it
   # thinks it missed: riders would get a forecast against tonight's weather.
   # Seed the stamp so the first run is the next real 04:00.

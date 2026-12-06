@@ -1,13 +1,15 @@
 /**
  * One-off: renders public/icon.svg to the PNG sizes the manifest and iOS need.
- * Run `node scripts/generate-icons.mjs` after editing icon.svg, commit output.
+ * After editing icon.svg, from apps/web:
+ *   npm install --no-save sharp && node scripts/generate-icons.mjs
+ * and commit the output.
  */
 import sharp from "sharp";
 
 const targets = [
   { size: 192, out: "public/icon-192.png" },
   { size: 512, out: "public/icon-512.png" },
-  { size: 180, out: "src/app/apple-icon.png" },
+  { size: 180, out: "public/apple-icon.png" },
 ];
 
 for (const { size, out } of targets) {

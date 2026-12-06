@@ -2,21 +2,16 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## Mid-migration: read PLAN.md first
+## Layout
 
-The app is moving off Next.js + Vercel + Supabase to the house stack (like `../isabelle`):
+`apps/web/` (Vite + React + TS + Tailwind 4, Biome, Vitest), `server/` (FastAPI + SQLite, uv),
+`infra/` (CDK: S3 + CloudFront, DNS, buckets; the dev box itself is `../korist-infra`'s), and
+`scripts/` (`provision.sh`, `deploy-server.sh`, `deploy-web.sh`, `push-env.sh`). The app ran on
+Next.js + Vercel + Supabase until 2026-11-13; `docs/migration-2026-11.md` is how it moved.
 
-- **New** (where work happens): `apps/web/` (Vite + React + TS + Tailwind 4, Biome, Vitest),
-  `server/` (FastAPI + SQLite, uv), `infra/` (CDK: S3 + CloudFront + the shared dev box),
-  `scripts/provision.sh`, `deploy-server.sh`, `deploy-web.sh`, `push-env.sh`.
-- **Old, still live until cutover**: the Next.js app at the repo root (`package.json`, `src/`,
-  `supabase/`, `tests/`, `next.config.ts`, `AGENTS.md`), served by Vercel from `main`. Don't
-  change or delete it before the cutover in PLAN.md: merging to `main` still deploys it.
-  `scripts/deploy.sh`, `provision-app.sh` and `provision-notify-timer.sh` belong to it too.
-
-**Push continuity is the constraint** (PLAN.md has the list): same origin, same VAPID pair, `/sw.js`
-at scope `/`, the same route paths (`/dashboard`, `/rides/<id>/forecast` are in notifications and
-the installed app's `start_url`), and user ids kept by the importer. Never rotate the VAPID keys.
+**Push continuity is the constraint** for anything touching hosting or push: same origin, same
+VAPID pair, `/sw.js` at scope `/`, and the same route paths (`/dashboard`, `/rides/<id>/forecast`
+are in notifications and the installed app's `start_url`). Never rotate the VAPID keys.
 
 ## Commands
 
@@ -54,7 +49,8 @@ scheduled_for)` plus `sent_at` make reruns idempotent.
 
 **Faithful port**: `verdict.py` and `push.py` reproduce the TypeScript output exactly, including
 JS rounding (`geo.js_round`, `js_num`). `tests/test_golden.py` checks against
-`tests/golden/typescript.json`, generated from the old `src/lib`. Change prompt text deliberately.
+`tests/golden/typescript.json`, generated from the old app's `src/lib` (in git history before
+the 2026-12-06 cleanup). Change prompt text deliberately and regenerate the golden file.
 
 **API** (`main.py`, `auth.py`): bearer JWT in the client's localStorage, emailed six-digit codes
 (from snicksnack), SES as `noreply@korist.se` with Reply-To support@. `GET /api/me` re-issues
@@ -70,12 +66,14 @@ localStorage, then the old `lang` cookie, then the browser; switching also saves
 
 **Hosting** (`infra/app.py`): CloudFront serves the bucket and proxies `/api/*` to
 `api.bike-my-day.korist.se` (Caddy → uvicorn :8004 on the KoristDev box). A viewer-request
-function, not error responses, rewrites SPA paths, so the API's 404s stay 404s. Whether the stack
-owns `bike-my-day.korist.se` is `"cutover"` in `infra/cdk.json`; until then it points at Vercel.
+function, not error responses, rewrites SPA paths, so the API's 404s stay 404s. `/sw.js` has its
+own behaviour: no edge caching and `Cache-Control: no-cache`. The stack owns the
+`bike-my-day.korist.se` alias record.
 
 ## Deployment
 
-Box rules are in `../korist-infra/CLAUDE.md`. Don't run deploys or `cdk deploy` unasked; `cdk
-synth`/`diff` are fine. `scripts/deploy-server.sh` leaves the nightly run off unless given
-`--enable-forecast`, and `provision.sh` refuses to enable it while the old
-`bike-my-day-notify.timer` is on (both at once means double notifications).
+Box rules are in `../korist-infra/CLAUDE.md`; requests for box-level work go in
+`~/repos/INFRA-INBOX.md`. Small, tested changes may be deployed and pushed to `main`; ask first
+for big or hard-to-reverse ones (DNS, keys, dropping data). `cdk diff` before any infra deploy.
+Always run `scripts/deploy-server.sh --enable-forecast`: it only turns the nightly run on, never
+off, but the flag keeps that explicit.

@@ -3,8 +3,8 @@
 # /bike-my-day/env, which provision.sh writes to /etc/bike-my-day/api.env on
 # every deploy. Values are never echoed.
 #
-# Source: .env.local at the repo root, with the names Vercel used, so the keys
-# can be pasted straight from the Vercel dashboard:
+# Source: .env.local at the repo root (see .env.local.example), still with the
+# names the app had on Vercel:
 #   NEXT_PUBLIC_VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, VAPID_SUBJECT, ANTHROPIC_API_KEY
 # The VAPID pair must be the one the phones subscribed with: never generate a new one.
 #

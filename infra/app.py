@@ -13,9 +13,8 @@ and role name from KoristDev at synth time.
 Runtime secrets are not here: CloudFormation cannot create SecureStrings. They
 live at /bike-my-day/env, put there by scripts/push-env.sh.
 
-The production name is a hand-made A record pointing at Vercel until cutover.
-A deploy without `-c cutover=true` leaves it alone; the app is then reachable on
-the distribution's *.cloudfront.net name for testing.
+The stack owns the bike-my-day.korist.se alias record (since the move off
+Vercel on 2026-11-13).
 """
 
 # pyright: reportArgumentType=false
@@ -219,16 +218,16 @@ class BikeMyDayStack(Stack):
             cache_control=[s3deploy.CacheControl.max_age(cdk.Duration.minutes(5))],
         )
 
-        if self.node.try_get_context("cutover") == "true":
-            route53.ARecord(
-                self,
-                "WebDns",
-                zone=zone,
-                record_name=DOMAIN,
-                target=route53.RecordTarget.from_alias(targets.CloudFrontTarget(distribution)),
-                # The record is hand-made and points at Vercel until now.
-                delete_existing=True,
-            )
+        route53.ARecord(
+            self,
+            "WebDns",
+            zone=zone,
+            record_name=DOMAIN,
+            target=route53.RecordTarget.from_alias(targets.CloudFrontTarget(distribution)),
+            # Took over the hand-made record that pointed at Vercel. Kept as set
+            # at cutover: removing it changes the deployed resource for nothing.
+            delete_existing=True,
+        )
 
         cdk.CfnOutput(self, "OutInstanceId", value=server["instance_id"])
         cdk.CfnOutput(self, "OutDeployBucket", value=deploy_bucket.bucket_name)
